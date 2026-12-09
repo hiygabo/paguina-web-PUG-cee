@@ -584,123 +584,153 @@ export const QUICK_BOT_QUESTIONS = [
   { id: 'extension', label: '¿Cómo apoyarán a grupos de estudio e IA?' },
 ];
 
-export function responderInforBot(texto) {
-  const q = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const STOPWORDS_BOT = new Set([
+  'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'al', 'a', 'en', 'con',
+  'por', 'para', 'sobre', 'que', 'qué', 'como', 'cómo', 'cual', 'cuál', 'cuales', 'cuáles',
+  'cuando', 'cuándo', 'donde', 'dónde', 'quien', 'quién', 'y', 'o', 'u', 'se', 'su', 'sus',
+  'es', 'son', 'hay', 'van', 'hacer', 'hacen', 'hara', 'harán', 'tiene', 'tienen', 'me', 'mi',
+  'nos', 'te', 'tu', 'tus', 'si', 'no', 'lo', 'le', 'les', 'mas', 'más', 'ya', 'esta', 'este',
+  'esto', 'ese', 'esa', 'eso', 'muy', 'algo', 'todo', 'toda', 'todos', 'todas', 'pug',
+  'estas', 'estoy', 'eres', 'puedes', 'sabes', 'dime', 'cuentame', 'quiero', 'necesito',
+  'tengo', 'ayuda', 'hoy', 'ayer', 'manana', 'porque', 'pero', 'bien', 'mal', 'favor', 'porfa',
+  'ser', 'estar', 'ver', 'dar', 'ir', 'aqui', 'ahi', 'alla', 'nada', 'cosas', 'cosa',
+]);
 
+const RESPUESTA_FUERA_DE_TEMA =
+  'Solo puedo responder preguntas sobre el Frente PUG y el Plan Estudiantil 2026–2028.\n\nPuedes preguntarme cosas como:\n• «¿Qué proponen para el Wi-Fi, salas y casilleros?»\n• «¿Qué son el Preaviso 2h y Primero tus notas?»\n• «¿Cómo apoyarán a los grupos de estudio e IA?»\n• «¿Qué harán con Kárdex, auxiliares y rendición de cuentas?»\n• «¿Cuándo son las elecciones?» o escribir un número del #01 al #27.';
+
+function normalizarTexto(texto) {
+  return String(texto || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/wi-?fi/g, 'wifi');
+}
+
+function coincidePalabra(textoNorm, palabra) {
+  if (palabra.length <= 4) {
+    return new RegExp(`\\b${palabra}\\b`).test(textoNorm);
+  }
+  return new RegExp(`\\b${palabra}`).test(textoNorm);
+}
+
+export function responderInforBot(texto) {
+  const q = normalizarTexto(texto).trim();
+  if (!q) return RESPUESTA_FUERA_DE_TEMA;
+
+  // 1. Búsqueda directa por número de propuesta (#01 a #27 o "propuesta 9")
+  const matchNum = q.match(/(?:#|propuesta\s*#?)\s*0?(\d{1,2})\b/) || q.match(/^0?(\d{1,2})$/);
+  if (matchNum) {
+    const num = Number.parseInt(matchNum[1], 10);
+    if (num >= 1 && num <= PROPUESTAS.length) {
+      const p = PROPUESTAS[num - 1];
+      return `${p.numero} ${p.titulo} (${p.areaLabel}): ${p.resumen}\n\nCómo se va a hacer: ${p.comoSeVaAHacer.join(' ')}`;
+    }
+  }
+
+  // 2. Saludos y agradecimientos
+  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(q)) {
+    return (
+      '¡Hola! Soy InforBot PUG. Puedes preguntarme sobre nuestras 27 propuestas (ej. "#09", "Wi-Fi", "Kárdex", "casilleros", "evaluación docente", "gaming", "IA") o sobre las elecciones del 15 y 17 de diciembre.'
+    );
+  }
+
+  if (/\b(gracias|muchas gracias|genial|perfecto|dale)\b/.test(q) && q.length < 35) {
+    return '¡Con gusto! Si tienes otra duda sobre el plan 2026–2028 o quieres dejar una sugerencia, también tienes disponible el Buzón de Sugerencias.';
+  }
+
+  // 3. Preguntas sobre elecciones / habilitación / único frente
   if (
     q.includes('fraude') ||
     q.includes('unico') ||
     q.includes('habilitad') ||
     q.includes('eleccion') ||
-    q.includes('voto') ||
-    q.includes('nulo')
+    /\bvot(o|ar|acion)\b/.test(q) ||
+    /\bnulo\b/.test(q) ||
+    ((q.includes('cuando') || q.includes('fecha')) &&
+      (q.includes('eleccion') || q.includes('vot') || q.includes('plan') || q.includes('presentacion'))) ||
+    q.includes('diciembre')
   ) {
     return (
-      'Frente a las dudas que circulan: PUG cumplió en plazo y forma con los requisitos de la Convocatoria 2026 (Art. 11 inc. c) ante el Comité Electoral, que es la instancia autónoma encargada de habilitar frentes. Presentación del plan: martes 15 (18:00) y votación: jueves 17 de diciembre. Nuestro compromiso es dar la cara con rendición de cuentas semestral (#01), consultas previas (#03) y seguimiento real de reclamos (#04).'
+      'Sobre el proceso electoral: PUG cumplió en plazo y forma con la Convocatoria 2026 (Art. 11 inc. c) ante el Comité Electoral autónomo. Presentación del plan: martes 15 de diciembre (18:00) y votación: jueves 17 de diciembre. Nuestro compromiso es dar la cara con rendición de cuentas semestral (#01), consultas previas (#03) y seguimiento real de reclamos (#04).'
     );
   }
 
+  // 4. Quiénes somos / candidatos / plancha
   if (
-    q.includes('wifi') ||
-    q.includes('wi-fi') ||
-    q.includes('internet') ||
-    q.includes('casillero') ||
-    q.includes('camara') ||
-    q.includes('sala') ||
-    q.includes('edificio') ||
-    q.includes('piso')
+    /\bquien(es)?\b/.test(q) ||
+    q.includes('deymar') ||
+    q.includes('ejecutivo') ||
+    q.includes('plancha') ||
+    q.includes('candidat') ||
+    /\bfrente\b/.test(q)
   ) {
     return (
-      'En 06. Otros: Tech y Edificio (#23–#25): 1) Diagnóstico técnico de Wi-Fi piso por piso (Piso 3, Piso 5 y subsuelo), separando Access Points de ITIC y DTIC para exigir mantenimiento o puntos cableados. 2) Recuperar el ambiente del Centro y ampliar horario nocturno de salas de estudio con mesas, sillas, enchufes, agua y microondas. 3) Inventario físico de los ~200 casilleros del Piso 1 con aviso de 15 días para retirarlos y sortearlos a Informática, más reactivación/pedido de cámaras en el pasillo.'
+      'PUG (Participación, Unión y Gestión) es el frente estudiantil para el CEI y Co-Gobierno de Informática (FCPN - UMSA) 2026–2028, encabezado por Univ. Deymar Brian Patty Montoya como candidato a Primer Secretario Ejecutivo, con 27 propuestas concretas en 6 áreas.'
     );
   }
 
+  // 5. Redes sociales y contacto
   if (
-    q.includes('ia') ||
-    q.includes('observatorio') ||
-    q.includes('grupo') ||
-    q.includes('icpc') ||
-    q.includes('sce') ||
-    q.includes('certificado') ||
-    q.includes('egresad') ||
-    q.includes('hackathon')
+    /\bred(es)?\b/.test(q) ||
+    q.includes('whatsapp') ||
+    q.includes('tiktok') ||
+    q.includes('facebook') ||
+    q.includes('contacto') ||
+    q.includes('enlace') ||
+    q.includes('link')
   ) {
-    return (
-      'En Extensión (#14–#17) y Tech (#26–#27): 1) Aprobar en HCC un aval académico sencillo para grupos de estudio (ICPC UMSA, SCE, ADC, AWS, etc.) y emitir certificados con QR sin firmas informales. 2) Registro de egresados para charlas reales sobre entrevistas y mercado. 3) Hackathons interdisciplinarias con Derecho, Economía, Medicina, Arquitectura y Ciencias Puras. 4) Observatorio de nuevas tecnologías y talleres prácticos para la era de la IA.'
-    );
-  }
-
-  if (
-    q.includes('2h') ||
-    q.includes('preaviso') ||
-    q.includes('nota') ||
-    q.includes('ssa') ||
-    q.includes('docente') ||
-    q.includes('mencion') ||
-    q.includes('invierno') ||
-    q.includes('verano') ||
-    q.includes('prerrequisito') ||
-    q.includes('academic')
-  ) {
-    return (
-      'En 02. Área Académica (#08–#13): 1) Regla de preaviso de 2 horas para suspender o cambiar aula (#08). 2) Resolución en HCC para que las notas estén en ssainformatica.umsa.bo antes del examen final y segunda instancia (#09). 3) Reactivar la evaluación docente sin el docente presente (#10). 4) Defensa de menciones (Redes, Industrial, Ciencias) frente al tope de 15 inscritos (#11), cursos de invierno/verano planificados (#12) y revisión de prerrequisitos en CAC (#13).'
-    );
-  }
-
-  if (
-    q.includes('cuenta') ||
-    q.includes('dinero') ||
-    q.includes('transparen') ||
-    q.includes('kardex') ||
-    q.includes('reclamo') ||
-    q.includes('auxiliar') ||
-    q.includes('daf') ||
-    q.includes('institucional')
-  ) {
-    return (
-      'En 01. Área Institucional (#01–#07): pediremos por carta a la DAF y Área Desconcentrada el monto real asignado al Centro para publicar ingresos y gastos cada semestre (#01), llevaremos un Mapa público de problemas del edificio (#02), haremos encuestas antes de votar en HCC/HCF (#03), seguimiento semanal a reclamos (#04), guías «Tu trámite en 1 minuto» (#05), guardias presenciales en el Centro (#06) y seguimiento semanal de planillas de auxiliares en Decanato y DAF (#07).'
-    );
-  }
-
-  if (
-    q.includes('psicolog') ||
-    q.includes('estres') ||
-    q.includes('acoso') ||
-    q.includes('segur') ||
-    q.includes('cultura') ||
-    q.includes('bienestar')
-  ) {
-    return (
-      'En 04. Área de Interacción Social (#18–#20): 1) Guía clara para pedir cita gratuita en Bienestar Social del Monoblock y talleres de manejo del estrés con Psicología antes de exámenes (#18). 2) Canal confidencial de escucha y acompañamiento ante acoso o discriminación (#19). 3) Bienvenidas y actividades culturales fuera de fechas de exámenes (#20).'
-    );
-  }
-
-  if (
-    q.includes('deporte') ||
-    q.includes('futsal') ||
-    q.includes('gaming') ||
-    q.includes('valorant') ||
-    q.includes('dota') ||
-    q.includes('smash')
-  ) {
-    return (
-      'En 05. Área de Deportes (#21–#22): organizaremos campeonatos relámpago de futsal, básquet y vóley en fines de semana para armar selecciones abiertas con respaldo IDH (#21), además de torneos gaming de VALORANT, Dota 2 y Super Smash Bros. con eliminatorias de noche para no cruzar materias (#22).'
-    );
-  }
-
-  if (q.includes('quien') || q.includes('deymar') || q.includes('ejecutivo') || q.includes('plancha')) {
-    return (
-      'PUG (Participación, Unión y Gestión) es el frente estudiantil para el CEI y Co-Gobierno de Informática (FCPN - UMSA) 2026–2028, encabezado por Univ. Deymar Brian Patty Montoya como candidato a Primer Secretario Ejecutivo, con 27 propuestas concretas ordenadas en las 6 áreas de la Convocatoria.'
-    );
-  }
-
-  if (q.includes('red') || q.includes('whatsapp') || q.includes('tiktok') || q.includes('facebook') || q.includes('grupo')) {
     return (
       'Puedes unirte a nuestros canales oficiales directamente desde la página: Grupo de WhatsApp, TikTok (@pug_informatica) y nuestra página oficial de Facebook.'
     );
   }
 
-  return (
-    '¡Hola! Soy InforBot PUG. Puedo explicarte cualquiera de nuestras 27 propuestas oficiales 2026–2028 en las 6 áreas de la Convocatoria: Institucional (#01–#07), Académico (#08–#13), Extensión (#14–#17), Interacción Social (#18–#20), Deportes (#21–#22) y Tech y Edificio (#23–#27).'
-  );
+  // 6. Resumen general si pregunta por "propuestas" o "areas" sin tema específico
+  if (
+    (q.includes('propuesta') || q.includes('plan') || q.includes('areas')) &&
+    q.split(/\s+/).length <= 5
+  ) {
+    return (
+      'Tenemos 27 propuestas en 6 áreas: 01. Institucional (#01–#07: cuentas, reclamos, Kárdex, auxiliares), 02. Académico (#08–#13: avisos 2h, notas en SSA, evaluación, menciones), 03. Extensión (#14–#17: grupos de estudio, egresados, hackathons), 04. Interacción Social (#18–#20: psicología, prevención del acoso, cultura), 05. Deportes (#21–#22: torneos y gaming) y 06. Tech y Edificio (#23–#27: Wi-Fi, salas, casilleros Piso 1 e IA). Escribe cualquier tema o número (#01–#27) para ver el detalle.'
+    );
+  }
+
+  // 7. Búsqueda inteligente sobre las 27 propuestas reales
+  const palabras = q
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !STOPWORDS_BOT.has(w));
+
+  if (palabras.length > 0) {
+    const coincidencias = PROPUESTAS.map((p) => {
+      const tituloNorm = normalizarTexto(p.titulo);
+      const areaNorm = normalizarTexto(p.areaLabel);
+      const cuerpoNorm = normalizarTexto(
+        `${p.resumen} ${p.situacionActual || ''} ${p.comoSeVaAHacer.join(' ')} ${p.instancia}`
+      );
+
+      let score = 0;
+      for (const palabra of palabras) {
+        if (coincidePalabra(tituloNorm, palabra)) score += 5;
+        if (coincidePalabra(areaNorm, palabra)) score += 2;
+        if (coincidePalabra(cuerpoNorm, palabra)) score += 2;
+      }
+
+      return { prop: p, score };
+    })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (coincidencias.length > 0) {
+      const top = coincidencias.slice(0, 2).map((item) => item.prop);
+      return top
+        .map(
+          (p) =>
+            `${p.numero} ${p.titulo} (${p.areaLabel}): ${p.resumen}\nCómo: ${p.comoSeVaAHacer[0]}`
+        )
+        .join('\n\n');
+    }
+  }
+
+  return RESPUESTA_FUERA_DE_TEMA;
 }
