@@ -778,8 +778,8 @@ export default function App() {
                   </li>
                   <li>
                     <strong>03 / CERO PROPUESTAS AL AIRE</strong>
-                    Cada meta responde a los datos reales de autoevaluación de 535 estudiantes, 41
-                    docentes y 21 graduados.
+                    Cada meta responde a las entrevistas personales realizadas por nuestro equipo a
+                    estudiantes y egresados de la carrera.
                   </li>
                 </ul>
               </article>
@@ -870,24 +870,25 @@ export default function App() {
                   <span className="tag-mono">MÉTODO DE TRABAJO</span>
                   <h3>Datos primero, gestión después</h3>
                   <p>
-                    No improvisamos promesas de campaña. Tomamos los problemas reales del Monoblock
-                    y la autoevaluación oficial para atacar primero lo urgente: cuentas claras,
-                    Kárdex, notas en SSA, Wi-Fi y casilleros del Piso 1.
+                    No improvisamos promesas de campaña. Tomamos los resultados de nuestras
+                    entrevistas personales en la carrera y los problemas reales del Monoblock para
+                    atacar primero lo urgente: cuentas claras, Kárdex, notas en SSA, Wi-Fi y
+                    casilleros del Piso 1.
                   </p>
                 </article>
               </div>
 
-              {/* BASE DIAGNÓSTICA */}
+              {/* ENTREVISTAS PERSONALES */}
               <div className="heading heading--gap">
                 <div>
-                  <span className="over">BASE DIAGNÓSTICA VERIFICADA</span>
+                  <span className="over">ENTREVISTAS DIRECTAS EN LA CARRERA</span>
                   <h2>
                     <TypewriterText text="Los números que motivan este plan." />
                   </h2>
                 </div>
                 <p>
-                  Evidencia de las encuestas de autoevaluación: 535 estudiantes, 41 docentes y 21
-                  graduados (2021–2025).
+                  Resultados de entrevistas personales realizadas por nuestro equipo a estudiantes y
+                  egresados.
                 </p>
               </div>
 
