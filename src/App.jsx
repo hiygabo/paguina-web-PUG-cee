@@ -29,7 +29,7 @@ const TYPING_SPEED = {
 const HERO_TITLE_TEXT = 'Bienvenidos a la página oficial de PUG';
 
 const HERO_SPEECH_TEXT =
-  'Una carrera que funcione para sus estudiantes: 27 propuestas concretas en las 6 áreas de la Convocatoria 2026, explicando qué se va a hacer y exactamente cómo se va a hacer.';
+  'Una carrera que funcione para sus estudiantes: propuestas concretas en las 6 áreas más importantes de la carrera, explicando qué se va a hacer y exactamente cómo se va a hacer.';
 
 const AREA_TONES = {
   institucional: '#f9d6d1',
