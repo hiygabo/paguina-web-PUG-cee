@@ -29,7 +29,7 @@ const TYPING_SPEED = {
 const HERO_TITLE_TEXT = 'Bienvenidos a la página oficial de PUG';
 
 const HERO_SPEECH_TEXT =
-  'Impulsar el desarrollo académico, científico y profesional de Informática con un Plan Estudiantil medible, auditable y basado en encuestas reales de nuestra carrera.';
+  'Una carrera que funcione para sus estudiantes: 27 propuestas concretas en las 6 áreas de la Convocatoria 2026, explicando qué se va a hacer y exactamente cómo se va a hacer.';
 
 const AREA_TONES = {
   institucional: '#f9d6d1',
@@ -532,7 +532,7 @@ export default function App() {
   const [formBuzon, setFormBuzon] = useState({
     nombre: '',
     semestre: '',
-    area: 'Académica y Titulación',
+    area: '02. Académico',
     mensaje: '',
     anonimo: false,
   });
@@ -597,10 +597,13 @@ export default function App() {
     if (!search.trim()) return true;
     const q = search.toLowerCase();
     return (
+      p.numero.toLowerCase().includes(q) ||
       p.titulo.toLowerCase().includes(q) ||
       p.resumen.toLowerCase().includes(q) ||
       p.areaLabel.toLowerCase().includes(q) ||
-      p.instancia.toLowerCase().includes(q)
+      p.instancia.toLowerCase().includes(q) ||
+      (p.situacionActual && p.situacionActual.toLowerCase().includes(q)) ||
+      (p.comoSeVaAHacer && p.comoSeVaAHacer.some((step) => step.toLowerCase().includes(q)))
     );
   });
 
@@ -618,7 +621,7 @@ export default function App() {
     setFormBuzon({
       nombre: '',
       semestre: '',
-      area: 'Académica y Titulación',
+      area: '02. Académico',
       mensaje: '',
       anonimo: false,
     });
@@ -867,9 +870,9 @@ export default function App() {
                   <span className="tag-mono">MÉTODO DE TRABAJO</span>
                   <h3>Datos primero, gestión después</h3>
                   <p>
-                    No improvisamos promesas de campaña. Tomamos los resultados verificados de la
-                    autoevaluación oficial de la carrera para atacar primero lo que más duele en el
-                    día a día: LASIN, Wi-Fi, Kárdex y Titulación.
+                    No improvisamos promesas de campaña. Tomamos los problemas reales del Monoblock
+                    y la autoevaluación oficial para atacar primero lo urgente: cuentas claras,
+                    Kárdex, notas en SSA, Wi-Fi y casilleros del Piso 1.
                   </p>
                 </article>
               </div>
@@ -946,10 +949,13 @@ export default function App() {
                     defender derechos en el HCC o el HCF.
                   </p>
                   <p>
-                    Bajo esa misma identidad construimos soluciones propias a{' '}
-                    <strong>costo $0</strong> para la carrera: <em>Learn-Hub Informática</em> con
-                    certificados QR, <em>InforBot PUG</em> en Telegram 24/7 y el{' '}
-                    <em>Mapa de Problemas</em> abierto al público.
+                    Un Centro de Estudiantes no firma resoluciones ni aprueba materias por su cuenta;
+                    su trabajo es dar la cara, presentar propuestas concretas, defenderlas en los
+                    Consejos y seguir cada trámite hasta que salga:{' '}
+                    <strong>
+                      gestionar, proponer, acompañar, fiscalizar, informar y dar seguimiento
+                    </strong>
+                    .
                   </p>
                   <div className="cta-row">
                     <button
@@ -989,7 +995,7 @@ export default function App() {
                     <TypewriterText text="Propuestas concretas y auditables." immediate />
                   </h2>
                 </div>
-                <PugSpeech text="Busca por palabra clave (ej. «Wi-Fi», «Diplomado», «72h», «Kárdex») o filtra por área estratégica del documento oficial (Art. 11 inc. c)." />
+                <PugSpeech text="27 propuestas concretas ordenadas en las 6 áreas de la Convocatoria 2026 (Art. 11 inc. c), explicando qué se va a hacer y cómo se va a hacer." />
               </div>
 
               <div className="search-box">
@@ -997,13 +1003,13 @@ export default function App() {
                   <PugLogoSvg width={44} />
                 </span>
                 <div>
-                  <label htmlFor="buscar-propuesta">BUSCAR EN EL PLAN ESTUDIANTIL DE TRABAJO</label>
+                  <label htmlFor="buscar-propuesta">BUSCAR EN LAS 27 PROPUESTAS OFICIALES</label>
                   <input
                     id="buscar-propuesta"
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Ej: Diplomado, Wi-Fi, Kárdex, Auxiliaturas, Gaming, Casilleros..."
+                    placeholder="Ej: Wi-Fi, Kárdex, SSA, Casilleros, Gaming, IA, #09..."
                   />
                 </div>
                 {search && (
@@ -1076,7 +1082,9 @@ export default function App() {
                     return (
                       <article key={prop.id} className={`prop-item tint-${prop.area}`}>
                         <div className="prop-head">
-                          <span>{prop.areaLabel}</span>
+                          <span>
+                            {prop.numero} · {prop.areaLabel}
+                          </span>
                           <span>{prop.plazo}</span>
                         </div>
                         <div className="prop-title-row">
@@ -1087,7 +1095,24 @@ export default function App() {
                           />
                           <h3>{prop.titulo}</h3>
                         </div>
-                        <p>{prop.resumen}</p>
+                        <p className="prop-what">
+                          <strong>Qué se va a hacer:</strong> {prop.resumen}
+                        </p>
+                        {prop.situacionActual && (
+                          <p className="prop-situation">
+                            <strong>Situación actual:</strong> {prop.situacionActual}
+                          </p>
+                        )}
+                        {prop.comoSeVaAHacer && prop.comoSeVaAHacer.length > 0 && (
+                          <div className="prop-how">
+                            <strong>Cómo se va a hacer:</strong>
+                            <ol>
+                              {prop.comoSeVaAHacer.map((paso, idx) => (
+                                <li key={idx}>{paso}</li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
                         <div className="prop-foot">
                           <span>Instancia: {prop.instancia}</span>
                           <button
@@ -1210,12 +1235,12 @@ export default function App() {
                         value={formBuzon.area}
                         onChange={(e) => setFormBuzon({ ...formBuzon, area: e.target.value })}
                       >
-                        <option>Académica y Titulación</option>
-                        <option>Institucional y Transparencia</option>
-                        <option>Investigación y Tecnología (Wi-Fi / LASIN)</option>
-                        <option>Bienestar y Seguridad (Casilleros / Lounge)</option>
-                        <option>Extensión e Interacción</option>
-                        <option>Deportes y Cultura</option>
+                        <option>01. Institucional</option>
+                        <option>02. Académico</option>
+                        <option>03. Extensión</option>
+                        <option>04. Interacción Social</option>
+                        <option>05. Deportes</option>
+                        <option>06. Otros: Tech y Edificio</option>
                         <option>Consulta sobre el proceso electoral</option>
                       </select>
                     </div>
