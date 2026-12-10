@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { id: 'propuestas', label: 'Propuestas' },
   { id: 'buzon', label: 'Buzón de sugerencias', isCta: true },
 ];
-
+const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby8_eydln-pxUFh4Xtw-mLTUp3T_P-nC3jD3f1MhK6ize4i5-yPu9rBkp8zBjnoJ74x8A/exec';
 /* Control central de velocidad (a mayor número en ms, más lenta y suave la escritura) */
 const TYPING_SPEED = {
   heroTitle: 65,
@@ -536,7 +536,8 @@ export default function App() {
     mensaje: '',
     anonimo: false,
   });
-  const [ultimoTicket, setUltimoTicket] = useState(null);
+const [ultimoTicket, setUltimoTicket] = useState(null);
+const [enviandoBuzon, setEnviandoBuzon] = useState(false);
 
   // Estado del Chatbot InforBot PUG
   const [botOpen, setBotOpen] = useState(false);
@@ -607,25 +608,60 @@ export default function App() {
     );
   });
 
-  const handleBuzonSubmit = (e) => {
+  const handleBuzonSubmit = async (e) => {
     e.preventDefault();
-    if (!formBuzon.mensaje.trim()) {
-      showToast('Escribe tu sugerencia o reclamo antes de enviar.');
+    if (!formBuzon.mensaje.trim() || enviandoBuzon) {
+      if (!formBuzon.mensaje.trim()) {
+        showToast('Escribe tu sugerencia o reclamo antes de enviar.');
+      }
       return;
     }
 
     const num = Math.floor(1000 + Math.random() * 9000);
     const codigo = `PUG-2026-${num}`;
+    const ahora = new Date();
+    const fechaHora = `${ahora.toLocaleDateString('es-BO')} ${ahora.toLocaleTimeString('es-BO', {
+      hour: '2-digit',
+      minute: '2-digit',
+    })}`;
 
-    setUltimoTicket(codigo);
-    setFormBuzon({
-      nombre: '',
-      semestre: '',
-      area: '02. Académico',
-      mensaje: '',
-      anonimo: false,
-    });
-    showToast(`Ticket ${codigo} registrado en el Buzón PUG.`);
+    const payload = {
+      ticket: codigo,
+      fechaHora,
+      nombre: formBuzon.anonimo
+        ? 'Anónimo'
+        : formBuzon.nombre.trim() || 'Estudiante Informática',
+      semestre: formBuzon.semestre.trim() || 'No especificado',
+      area: formBuzon.area,
+      mensaje: formBuzon.mensaje.trim(),
+    };
+
+    setEnviandoBuzon(true);
+
+    try {
+      await fetch(SHEETS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      setUltimoTicket(codigo);
+      setFormBuzon({
+        nombre: '',
+        semestre: '',
+        area: 'Académica y Titulación',
+        mensaje: '',
+        anonimo: false,
+      });
+      showToast(`Ticket ${codigo} guardado en el Buzón PUG.`);
+    } catch {
+      showToast('Error de red al enviar. Intenta nuevamente.');
+    } finally {
+      setEnviandoBuzon(false);
+    }
   };
 
   const enviarMensajeBot = (texto) => {
@@ -1267,10 +1303,10 @@ export default function App() {
                       <span>Enviar de manera anónima</span>
                     </label>
 
-                    <button type="submit" className="action yellow action--block">
-                      <span>Registrar en el Buzón PUG</span>
-                      <span>→</span>
-                    </button>
+                    <button type="submit" className="action yellow action--block" disabled={enviandoBuzon}>
+  <span>{enviandoBuzon ? 'Guardando en el Buzón...' : 'Registrar en el Buzón PUG'}</span>
+  <span>→</span>
+</button>
                   </form>
                 </div>
               </div>
