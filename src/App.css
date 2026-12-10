@@ -1263,6 +1263,35 @@ select:focus-visible {
   line-height: 1.55;
 }
 
+.prop-situation {
+  padding: 8px 10px;
+  background: var(--paper);
+  border-left: 3px solid var(--red);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.prop-how {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.prop-how strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.prop-how ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .prop-foot {
   margin-top: auto;
   padding-top: 10px;
@@ -1737,6 +1766,7 @@ select:focus-visible {
   border-radius: 12px;
   font-size: 13px;
   line-height: 1.45;
+  white-space: pre-line;
 }
 
 .msg.bot {

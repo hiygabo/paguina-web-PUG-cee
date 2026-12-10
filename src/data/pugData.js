@@ -18,411 +18,534 @@ export const REDES_SOCIALES = [
     url: 'https://www.facebook.com/profile.php?id=61596869890263&mibextid=wwXIfr&rdid=5skchklb2C6lQZry&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CrPoU7Y7u%2F%3Fmibextid%3DwwXIfr#',
   },
 ];
+
 export const DIAGNOSTICO = [
   {
     id: 'lasin',
-    cifra: '67.3%',
-    detalle: '360 de 535 estudiantes',
+    cifra: '67.5%',
+    detalle: '54 de 80 compañeros entrevistados',
     titulo: 'Equipamiento de laboratorios LASIN',
-    problema: 'Calificación baja (1–2/5) por equipos desactualizados y falta de software licenciado (55.5%).',
-    fuente: 'Autoevaluación Estudiantil (N=535)',
+    problema: 'Calificación baja (1–2/5) por equipos desactualizados y falta de software licenciado (55.0%).',
+    fuente: 'Entrevistas personales PUG (80 estudiantes)',
   },
   {
     id: 'wifi',
-    cifra: '64.3%',
-    detalle: '344 de 535 estudiantes',
+    cifra: '65.0%',
+    detalle: '52 de 80 compañeros entrevistados',
     titulo: 'Red Wi-Fi institucional',
-    problema: 'Puntos ciegos críticos de Internet en pisos de aulas y laboratorios del edificio.',
-    fuente: 'Autoevaluación Estudiantil (N=535)',
+    problema: 'Puntos ciegos críticos de Internet en Piso 3, Piso 5 y subsuelo del edificio.',
+    fuente: 'Entrevistas personales PUG (80 estudiantes)',
   },
   {
     id: 'kardex',
-    cifra: '55.3%',
-    detalle: '296 de 535 estudiantes',
+    cifra: '55.0%',
+    detalle: '44 de 80 compañeros entrevistados',
     titulo: 'Atención y trámites en Kárdex',
-    problema: 'Falta de orientación oportuna, filas innecesarias y trabas en trámites digitales.',
-    fuente: 'Autoevaluación Estudiantil (N=535)',
+    problema: 'Falta de orientación oportuna, filas innecesarias y dudas en plataformas como el SSA Informática.',
+    fuente: 'Entrevistas personales PUG (80 estudiantes)',
   },
   {
     id: 'acefalia',
-    cifra: '85.2%',
-    detalle: '48.4% sin evaluación docente',
+    cifra: '85.0%',
+    detalle: '68 de 80 compañeros entrevistados',
     titulo: '3 años de acefalía y baja promoción técnica',
-    problema: 'Nula fiscalización académica y 85.2% del estudiantado sin participación en hackathons.',
-    fuente: 'Autoevaluación Estudiantil (N=535)',
-  },
-  {
-    id: 'docentes',
-    cifra: '41.5%',
-    detalle: '17 de 41 docentes · 34.1% DAF/III',
-    titulo: 'Brecha con la industria TI',
-    problema: 'Vínculos externos insuficientes, demoras presupuestarias y baja difusión investigativa.',
-    fuente: 'Autoevaluación Docente (N=41)',
+    problema: 'Nula evaluación docente, pérdida de seguimiento en reclamos y grupos de estudio sin respaldo formal.',
+    fuente: 'Entrevistas personales PUG (80 estudiantes)',
   },
   {
     id: 'graduados',
     cifra: '71.4%',
-    detalle: '15 de 21 graduados (2021–2025)',
+    detalle: '10 de 14 egresados consultados',
     titulo: 'Titulados dispuestos a integrarse',
-    problema: 'El 47.6% nunca es consultado y persiste un embudo burocrático en modalidades de titulación.',
-    fuente: 'Encuesta Graduados (N=21)',
+    problema: 'La mitad nunca es consultada para retroalimentar contenidos y acercar el mercado laboral a las aulas.',
+    fuente: 'Entrevistas personales PUG (14 egresados)',
   },
 ];
 
 export const AREAS_FILTRO = [
   { id: 'all', label: 'Todas las áreas' },
-  { id: 'institucional', label: 'Institucional y Transparencia' },
-  { id: 'academica', label: 'Académica y Titulación' },
-  { id: 'extension', label: 'Extensión e Interacción' },
-  { id: 'tecnologia', label: 'Investigación y Tecnología' },
-  { id: 'bienestar', label: 'Bienestar y Seguridad' },
-  { id: 'deportes', label: 'Deportes y Cultura' },
+  { id: 'institucional', label: '01. Institucional' },
+  { id: 'academica', label: '02. Académico' },
+  { id: 'extension', label: '03. Extensión' },
+  { id: 'bienestar', label: '04. Interacción Social' },
+  { id: 'deportes', label: '05. Deportes' },
+  { id: 'tecnologia', label: '06. Otros: Tech y Edificio' },
 ];
 
 export const PROPUESTAS = [
-  // 2. INSTITUCIONAL Y TRANSPARENCIA
+  // 01. ÁREA INSTITUCIONAL (#01 a #07)
   {
-    id: 'inst-1',
+    id: 'prop-01',
+    numero: '#01',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'CEI · Asambleas',
-    titulo: 'Reglamento Interno del CEI y Asambleas Abiertas',
-    resumen: 'Rotación de responsabilidades, comisiones orgánicas y reuniones abiertas periódicas para recoger demandas por semestre y mención.',
+    areaLabel: '01. Institucional',
+    plazo: 'Semestral · Asamblea',
+    instancia: 'DAF · Área Desconcentrada FCPN · CEI',
+    titulo: 'Rendición de cuentas obligatoria',
+    resumen:
+      'Informar cuánto dinero asigna la UMSA al Centro de Estudiantes, cuánto entra por actividades propias y en qué se gasta cada boliviano.',
+    situacionActual: 'La Universidad asigna presupuesto al Centro, pero no se sabe su destino.',
+    comoSeVaAHacer: [
+      'Pedir por carta a la DAF y al Área Desconcentrada de la FCPN el monto real asignado al Centro de Informática apenas asumamos.',
+      'Anotar cada ingreso y cada gasto (de fondos universitarios o de eventos propios) en un archivo abierto con recibos, facturas o actas de descargo.',
+      'Publicar el resumen al final de cada semestre en un enlace abierto y explicarlo en asamblea estudiantil.',
+    ],
   },
   {
-    id: 'inst-2',
+    id: 'prop-02',
+    numero: '#02',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Semestral continuo',
-    instancia: 'CEI · HCF · HCC',
-    titulo: 'Rendición de Cuentas Semestral («Cada boliviano debe explicarse»)',
-    resumen: 'Asambleas semestrales obligatorias con publicación digital abierta de ingresos, egresos, convenios, gestiones y registro de votaciones en HCF y HCC.',
+    areaLabel: '01. Institucional',
+    plazo: 'Continuo · Edificio',
+    instancia: 'CEI · Dirección · Decanato',
+    titulo: 'Mapa de problemas de la carrera',
+    resumen:
+      'Llevar una lista pública con todo lo que falla en el edificio (aulas, laboratorios, baños, muebles, internet y reclamos) para mostrar qué se arregló y qué sigue pendiente.',
+    comoSeVaAHacer: [
+      'Recorrer el edificio desde el subsuelo hasta el Piso 5 anotando sillas rotas, enchufes sin corriente, proyectores malogrados, baños cerrados y problemas de red.',
+      'Publicar la lista en los canales del Centro marcando el estado de cada punto (pendiente, en gestión o solucionado) y actualizarla cada vez que Dirección o Decanato respondan.',
+    ],
   },
   {
-    id: 'inst-3',
+    id: 'prop-03',
+    numero: '#03',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'CEI · Portal Web',
-    titulo: 'Sistema de Seguimiento de Reclamos Estudiantiles',
-    resumen: 'Flujo trazable para que ninguna solicitud desaparezca: Problema → Fecha → Instancia responsable → Gestión realizada → Respuesta → Estado.',
+    areaLabel: '01. Institucional',
+    plazo: 'Previo a sesiones',
+    instancia: 'HCC · HCF · Canales CEI',
+    titulo: 'Consultas y encuestas estudiantiles',
+    resumen:
+      'Preguntar a los estudiantes antes de votar temas importantes en el Consejo de Carrera (HCC) y Facultativo (HCF), recogiendo prioridades por semestre y mención.',
+    comoSeVaAHacer: [
+      'Mandar formularios cortos por los grupos de aula y canales oficiales antes de sesiones clave sobre horarios, materias, infraestructura o actividades.',
+      'Publicar los resultados abiertos separados por semestre y mención para respaldar lo que defendamos en Consejo.',
+    ],
   },
   {
-    id: 'inst-4',
+    id: 'prop-04',
+    numero: '#04',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Continuo 2026–2028',
-    instancia: 'CEI · Co-Gobierno',
-    titulo: 'Consultas y Encuesta Estudiantil Permanente',
-    resumen: 'Mecanismos digitales periódicos para medir percepción sobre materias, docentes, laboratorios, horarios y servicios antes de votar en cogobierno.',
+    areaLabel: '01. Institucional',
+    plazo: 'Revisión semanal',
+    instancia: 'Dirección · Kárdex · HCC · Decanato',
+    titulo: 'Seguimiento real de reclamos',
+    resumen:
+      'Evitar que las cartas o pedidos estudiantiles queden olvidados después de entregarlos en una oficina.',
+    comoSeVaAHacer: [
+      'Anotar cada solicitud en un registro simple con la fecha, el problema, la oficina responsable (Dirección, Kárdex, HCC o Decanato), lo tramitado y su respuesta.',
+      'Revisar cada semana qué pedidos siguen parados para ir a cobrar contestación y avisar directo al estudiante que inició el reclamo.',
+    ],
   },
   {
-    id: 'inst-5',
+    id: 'prop-05',
+    numero: '#05',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'CEI · Portal Web',
-    titulo: 'Mapa de Problemas de la Carrera',
-    resumen: 'Tablero público actualizado de aulas, laboratorios, conectividad, mobiliario y trámites con semáforo de avance: Solucionado / En gestión / Pendiente.',
+    areaLabel: '01. Institucional',
+    plazo: 'Corto plazo',
+    instancia: 'Kárdex Piso 2 · SSA Informática',
+    titulo: 'Tu trámite explicado en 1 minuto',
+    resumen:
+      'Armar guías cortas y gratuitas sobre cómo hacer certificados, historiales, matrícula, convalidaciones, inscripciones y pasos de titulación.',
+    comoSeVaAHacer: [
+      'Confirmar en Kárdex del Piso 2 los requisitos vigentes, precios, horarios de atención y enlaces de sistemas como el SSA Informática.',
+      'Grabar videos de cerca de un minuto y hacer fichas visuales claras para revisar desde el celular antes de hacer fila, actualizándolas cuando cambie el calendario.',
+    ],
   },
   {
-    id: 'inst-6',
+    id: 'prop-06',
+    numero: '#06',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'CEI · Kárdex',
-    titulo: 'Biblioteca Digital «Tu Trámite Explicado en 1 Minuto»',
-    resumen: 'Videotutoriales cortos (~1 min), infografías, requisitos, enlaces oficiales, costos y plazos para certificados, convalidaciones, inscripciones y titulación.',
+    areaLabel: '01. Institucional',
+    plazo: 'Horarios de mayor flujo',
+    instancia: 'Oficina CEI · Kárdex · Decanato',
+    titulo: 'Punto de asistencia estudiantil',
+    resumen:
+      'Poner turnos de atención en la oficina del Centro para orientar a quienes se traban con formularios, plataformas o cartas de solicitud.',
+    comoSeVaAHacer: [
+      'Cubrir guardias presenciales en el Centro en los horarios con más movimiento en el edificio.',
+      'Revisar requisitos o modelos de carta junto al estudiante (sobre todo de primeros semestres) antes de que entregue sus papeles en Kárdex o Decanato, aclarando que Kárdex sigue haciendo el trámite oficial.',
+    ],
   },
   {
-    id: 'inst-7',
+    id: 'prop-07',
+    numero: '#07',
     area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'CEI (Monoblock)',
-    titulo: 'Punto de Asistencia Estudiantil Presencial',
-    resumen: 'Espacio de orientación en el CEI para destrabar plataformas y formularios administrativos, evitando filas inútiles y desinformación.',
-  },
-  {
-    id: 'inst-8',
-    area: 'institucional',
-    areaLabel: 'Institucional y Transparencia',
-    plazo: 'Continuo mensual',
-    instancia: '1er Titular HCF · DAF',
-    titulo: 'Convocatorias Limpias de Auxiliaturas y Pago Puntual',
-    resumen: 'Veeduría paritaria en convocatorias de docencia/laboratorio sin direccionamiento y seguimiento semanal ante Decanato y DAF para el pago mensual puntual.',
+    areaLabel: '01. Institucional',
+    plazo: 'Seguimiento semanal',
+    instancia: 'HCF · Decanato · DAF',
+    titulo: 'Pago a tiempo a los auxiliares',
+    resumen: 'Ayudar a que sus planillas de pago no queden trancadas por meses.',
+    comoSeVaAHacer: [
+      'Abrir contacto directo con los auxiliares elegidos para detectar demoras en firmas y hacer seguimiento semanal en Decanato y DAF desde nuestras delegaciones al HCF.',
+    ],
   },
 
-  // 3. ACADÉMICA Y TITULACIÓN
+  // 02. ÁREA ACADÉMICA (#08 a #13)
   {
-    id: 'acad-1',
+    id: 'prop-08',
+    numero: '#08',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Corto (0–3 meses)',
-    instancia: 'HCC · Telegram',
-    titulo: 'Clases Programadas = Clases Respetadas (Preaviso de 2 Horas)',
-    resumen: 'Instructivo obligatorio en HCC para comunicar suspensiones con mínimo 2 horas de anticipación por canales oficiales y alerta en Telegram, evitando viajes en vano desde El Alto o Viacha.',
-  },
-  {
-    id: 'acad-2',
-    area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Corto (0–3 meses)',
+    areaLabel: '02. Académico',
+    plazo: 'Preaviso mínimo 2h',
     instancia: 'HCC · Dirección',
-    titulo: '«Primero tus Notas, Después el Examen» (Regla de las 72 Horas)',
-    resumen: 'Prohibición de tomar exámenes finales o de segunda instancia si no se publicaron oportunamente las notas de parciales, prácticas y laboratorios para ejercer derecho a reclamo.',
+    titulo: 'Clases programadas y avisos a tiempo',
+    resumen:
+      'Fijar una regla para que toda suspensión o cambio de aula se avise mínimo con 2 horas de anticipación por un canal oficial rápido, salvo emergencias reales.',
+    situacionActual: 'Hoy en día algunos docentes cancelan clases a último minuto sin justificación.',
+    comoSeVaAHacer: [
+      'Presentar el instructivo en el Consejo de Carrera (HCC) para establecer la regla de preaviso de 2 horas.',
+      'Anotar inasistencias repetidas sin aviso previo para llevarlas formalmente al Consejo de Carrera.',
+    ],
   },
   {
-    id: 'acad-3',
+    id: 'prop-09',
+    numero: '#09',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Corto y continuo',
-    instancia: 'CEI · Tribunales',
-    titulo: 'Veeduría Estudiantil en Exámenes de Mesa y Revisiones',
-    resumen: 'Acompañamiento obligatorio de delegados acreditados del CEI en revisiones impugnadas y tribunales de mesa para garantizar imparcialidad y frenar represalias.',
+    areaLabel: '02. Académico',
+    plazo: 'Antes de final y 2da instancia',
+    instancia: 'HCC · ssainformatica.umsa.bo',
+    titulo: 'Primero tus notas, después el examen',
+    resumen:
+      'Exigir que las notas de parciales, prácticas y laboratorios estén publicadas en el SSA Informática antes del examen final y de la segunda instancia.',
+    situacionActual:
+      'Hoy las notas van al SSA Informática, pero no hay ninguna regla de plazo mínimo antes del examen.',
+    comoSeVaAHacer: [
+      'Proponer en el HCC una resolución interna que fije días mínimos obligatorios para cargar notas en el sistema ssainformatica.umsa.bo antes de rendir finales o segunda instancia.',
+      'Acompañar con un procedimiento claro para reclamar correcciones o notas faltantes antes de la evaluación decisiva y recibir reportes de materias que sigan sin notas.',
+    ],
   },
   {
-    id: 'acad-4',
+    id: 'prop-10',
+    numero: '#10',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Semestral',
-    instancia: 'HCC · CAC',
-    titulo: 'Evaluación Docente con Participación Estudiantil',
-    resumen: 'Evaluaciones periódicas y retroalimentación para detectar fallas metodológicas o incumplimiento de horarios y replicar buenas prácticas docentes.',
+    areaLabel: '02. Académico',
+    plazo: 'Fin de cada semestre',
+    instancia: 'HCC · Comisión de Evaluación Docente',
+    titulo: 'Evaluación docente con participación estudiantil',
+    resumen:
+      'Volver a aplicar formularios de evaluación docente antes de terminar cada semestre para corregir fallas de enseñanza, cumplimiento de horarios o falta de actualización.',
+    situacionActual:
+      'Actualmente no se aplica ningún formulario de evaluación docente antes de inscribirse ni en ningún momento.',
+    comoSeVaAHacer: [
+      'Pedir en el HCC que se active la evaluación estudiantil que ya prevé la normativa de la UMSA, aplicando el formulario sin el docente presente en aula o por vía digital validada.',
+      'Revisar los resultados con la Comisión de Evaluación Docente para atender fallas repetidas en clase y rescatar también las prácticas docentes que funcionan bien.',
+    ],
   },
   {
-    id: 'acad-5',
+    id: 'prop-11',
+    numero: '#11',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Corto a Mediano',
+    areaLabel: '02. Académico',
+    plazo: 'Cada gestión / semestre',
     instancia: 'CAC · HCC',
-    titulo: 'Que Ninguna Mención Quede Abandonada',
-    resumen: 'Priorización de asignación docente y apertura de materias en menciones con menor número de inscritos (Redes, Informática Industrial, Ciencias de la Computación) mediante tutorías o cursos modulares.',
+    titulo: 'Que ninguna mención quede abandonada',
+    resumen:
+      'Evitar que cierren materias de menciones con menos estudiantes o que los manden a improvisar clases junto a otros niveles.',
+    situacionActual: 'Se exigen inscritos para abrir materia o habilitan examen de mesa.',
+    comoSeVaAHacer: [
+      'Llevar casos concretos de Redes, Informática Industrial y Ciencias de la Computación ante la CAC y el HCC frente al tope actual de 15 inscritos mínimos para abrir materia.',
+      'Plantear salidas formales antes de mandar todo a examen de mesa a fin de semestre: cursos intensivos, tutorías académicas o paralelos compartidos con programa y horario propio.',
+      'Evitar que se repita lo ocurrido en Electrónica 2 (Informática Industrial), donde se inscribieron 3 o 4 personas, casi la cierran y tuvieron que pasar clases con Electrónica 1.',
+    ],
   },
   {
-    id: 'acad-6',
+    id: 'prop-12',
+    numero: '#12',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Semestral',
-    instancia: 'HCC · Dirección',
-    titulo: 'Cursos de Invierno/Verano Planificados y Paralelos Coordinados',
-    resumen: 'Planificación anticipada según demanda real, docentes idóneos, difusión clara y criterios de evaluación uniformes entre paralelos de una misma asignatura.',
+    areaLabel: '02. Académico',
+    plazo: 'Antes de cerrar semestre',
+    instancia: 'HCC · Consulta estudiantil',
+    titulo: 'Cursos de invierno y verano planificados',
+    resumen:
+      'Lograr que los cursos de temporada respondan a las materias que más necesita la gente, con fechas claras y docentes adecuados.',
+    comoSeVaAHacer: [
+      'Hacer una consulta rápida antes de cerrar el semestre para ver qué materias están trabando a más estudiantes.',
+      'Presentar esa lista en el HCC para aprobar paralelos con anticipación y publicar en un solo lugar fechas de pago en plataforma, horarios y criterios de evaluación.',
+    ],
   },
   {
-    id: 'acad-7',
+    id: 'prop-13',
+    numero: '#13',
     area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Mediano (3–12 meses)',
+    areaLabel: '02. Académico',
+    plazo: 'Mediano plazo',
     instancia: 'CAC · HCC',
-    titulo: 'Revisión de Prerrequisitos y Articulación de Materias',
-    resumen: 'Análisis técnico de materias cuello de botella, contenidos repetidos y secuencia lógica del plan de estudios dentro de cada área.',
-  },
-  {
-    id: 'acad-8',
-    area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Mediano (0–12 meses)',
-    instancia: 'HCF · Normativa CEUB',
-    titulo: 'Titulación vía Diplomado de Especialización',
-    resumen: 'Impulso y aprobación de resolución en el HCF —amparada en los Arts. 82 al 95 del Reglamento de Posgrado del CEUB— para habilitar diplomados tecnológicos como modalidad directa de graduación.',
-  },
-  {
-    id: 'acad-9',
-    area: 'academica',
-    areaLabel: 'Académica y Titulación',
-    plazo: 'Corto a Mediano',
-    instancia: 'HCC · Institutos',
-    titulo: 'Banco Abierto de Proyectos de Grado y Tutores Comprometidos',
-    resumen: 'Catálogo público de líneas de investigación activas y docentes tutores asignados formalmente por resolución para recortar meses de demora al titularse.',
+    titulo: 'Revisión de prerrequisitos y articulación de materias',
+    resumen:
+      'Detectar qué materias bloquean el avance sin razón práctica y dónde se repiten contenidos entre asignaturas de la misma área.',
+    comoSeVaAHacer: [
+      'Recoger casos concretos por mención junto a compañeros y datos reales de materias con mayor reprobación o abandono.',
+      'Armar un informe junto a nuestros delegados en la Comisión Académica de Carrera (CAC) para pedir ajustes reales en el plan de estudios ante el HCC.',
+    ],
   },
 
-  // 4. EXTENSIÓN E INTERACCIÓN SOCIAL
+  // 03. ÁREA DE EXTENSIÓN (#14 a #17)
   {
-    id: 'ext-1',
+    id: 'prop-14',
+    numero: '#14',
     area: 'extension',
-    areaLabel: 'Extensión e Interacción',
-    plazo: 'Mediano (3–12 meses)',
-    instancia: 'CEI · Empresas TI',
-    titulo: 'Convenios Reales con Empresas Tecnológicas',
-    resumen: 'Acuerdos con resultados medibles para pasantías, prácticas profesionales, certificaciones, charlas y visitas técnicas en la industria TI.',
+    areaLabel: '03. Extensión',
+    plazo: 'Continuo',
+    instancia: 'HCC · CEI · Grupos de estudio',
+    titulo: 'Grupos de estudio: más apoyo, menos obstáculos',
+    resumen:
+      'Dar aulas, auditorios, difusión y certificación formal a los grupos activos de la carrera como ICPC UMSA, la Sociedad Científica Estudiantil (SCE), ADC, AWS y los otros grupos de estudio.',
+    situacionActual:
+      'Hoy nadie firma oficialmente los certificados o se firman en Dirección de manera informal sin resolución.',
+    comoSeVaAHacer: [
+      'Aprobar en el HCC una regla sencilla de aval académico (temario, horas mínimas, asistencia y evaluación) para dejar atrás las firmas informales sin resolución.',
+      'Tramitar desde el Centro las solicitudes de aulas y auditorios para que los organizadores no pierdan tiempo en papeleo y emitir certificados con código QR para talleres que cumplan los requisitos.',
+    ],
   },
   {
-    id: 'ext-2',
+    id: 'prop-15',
+    numero: '#15',
     area: 'extension',
-    areaLabel: 'Extensión e Interacción',
-    plazo: 'Corto a Mediano',
-    instancia: 'CEI · Portal Web',
-    titulo: 'Banco de Oportunidades Centralizado',
-    resumen: 'Plataforma digital unificada para difundir becas, pasantías, cursos, concursos, empleos e intercambios con filtros por área y fecha límite.',
+    areaLabel: '03. Extensión',
+    plazo: 'Continuo',
+    instancia: 'CEI · Dirección · CAC · Egresados',
+    titulo: 'Seguimiento profesional de egresados',
+    resumen:
+      'Mantener contacto con graduados y titulados de Informática para saber dónde trabajan, qué tecnologías utilizan hoy y qué conocimientos consideran que faltaron en aulas.',
+    comoSeVaAHacer: [
+      'Abrir un registro voluntario para egresados que trabajan en desarrollo, banca, infraestructura, empresas de software o sector público.',
+      'Invitarlos a dar charlas directas sobre entrevistas y mercado laboral, y entregar un resumen de sus aportes a Dirección y CAC para actualizar contenidos prácticos.',
+    ],
   },
   {
-    id: 'ext-3',
+    id: 'prop-16',
+    numero: '#16',
     area: 'extension',
-    areaLabel: 'Extensión e Interacción',
+    areaLabel: '03. Extensión',
     plazo: 'Semestral',
-    instancia: 'CEI · Egresados UMSA',
-    titulo: 'Jornadas Dev de Conexión Laboral y Simulacros Técnicos',
-    resumen: 'Talleres dirigidos por egresados en la industria del software: revisión de CV técnico, portafolio GitHub y simulacros de pruebas (LeetCode y Live Coding).',
+    instancia: 'CEI · Centros de Estudiantes UMSA',
+    titulo: 'Hackathons interdisciplinarias',
+    resumen:
+      'Organizar competencias y proyectos en equipo junto a otras carreras de la UMSA como Derecho, Economía, Medicina, Arquitectura y Ciencias Puras.',
+    comoSeVaAHacer: [
+      'Acordar con otros Centros de Estudiantes problemas reales de cada facultad (tecnología legal, finanzas y datos, salud, ciudad o bioinformática) para armar equipos mixtos.',
+      'Gestionar auditorios universitarios, jurados docentes voluntarios y premios mediante actividades propias o auspicios.',
+    ],
   },
   {
-    id: 'ext-4',
+    id: 'prop-17',
+    numero: '#17',
     area: 'extension',
-    areaLabel: 'Extensión e Interacción',
-    plazo: 'Continuo 2026–2028',
-    instancia: 'CEI · Titulados',
-    titulo: 'Seguimiento Profesional de Egresados y Titulados',
-    resumen: 'Red articulada con graduados para relevar tecnologías demandadas, brechas formativas y retroalimentar la actualización curricular.',
-  },
-  {
-    id: 'ext-5',
-    area: 'extension',
-    areaLabel: 'Extensión e Interacción',
-    plazo: 'Mediano (3–12 meses)',
-    instancia: 'CEI · Centros UMSA',
-    titulo: 'Hackathons Interdisciplinarias y Brigadas Tecnológicas',
-    resumen: 'Alianzas con Derecho, Economía, Medicina, Arquitectura y Ciencias Puras para hackathons conjuntas, más brigadas solidarias de alfabetización digital y reciclaje electrónico.',
+    areaLabel: '03. Extensión',
+    plazo: 'Agenda semanal',
+    instancia: 'CEI · Centros FCPN y UMSA',
+    titulo: 'Red de eventos universitarios',
+    resumen:
+      'Facilitar el acceso de estudiantes de Informática a congresos, ferias científicas, seminarios y competencias organizadas por otras carreras.',
+    comoSeVaAHacer: [
+      'Acordar reciprocidad con Centros de Estudiantes de la FCPN y facultades cercanas para conseguir cupos gratuitos o tarifas estudiantiles con matrícula vigente.',
+      'Reunir la agenda semanal de convocatorias verificadas en los canales del Centro para avisar con tiempo.',
+    ],
   },
 
-  // 5. INVESTIGACIÓN, TECNOLOGÍA E INNOVACIÓN
+  // 04. ÁREA DE INTERACCIÓN SOCIAL (#18 a #20)
   {
-    id: 'tec-1',
-    area: 'tecnologia',
-    areaLabel: 'Investigación y Tecnología',
-    plazo: 'Corto (0–4 meses)',
-    instancia: 'HCF · DTIC',
-    titulo: 'Wi-Fi que Funcione Donde Estudias (Auditoría Técnica)',
-    resumen: 'Gestión ante HCF y DTIC para auditoría de ancho de banda, mapeo de puntos ciegos (Piso 3 y laboratorios) y mantenimiento/reubicación de Access Points.',
+    id: 'prop-18',
+    numero: '#18',
+    area: 'bienestar',
+    areaLabel: '04. Interacción Social',
+    plazo: 'Antes de parciales y finales',
+    instancia: 'Bienestar Social UMSA · Psicología',
+    titulo: 'Salud mental y manejo del estrés',
+    resumen:
+      'Facilitar el acceso a consultas psicológicas gratuitas y hacer talleres prácticos de manejo del estrés y ansiedad antes de parciales y finales.',
+    comoSeVaAHacer: [
+      'Publicar con pasos claros cómo pedir cita en el Departamento de Bienestar Social de la UMSA en el Monoblock.',
+      'Solicitar formalmente a la Carrera o Instituto de Psicología talleres prácticos dentro del edificio de Informática con pasantes o especialistas.',
+    ],
   },
   {
-    id: 'tec-2',
-    area: 'tecnologia',
-    areaLabel: 'Investigación y Tecnología',
-    plazo: 'Corto (0–4 meses)',
-    instancia: 'CEI · Dirección (Costo $0)',
-    titulo: 'Plataforma «Learn-Hub Informática» con Certificados QR',
-    resumen: 'Portal web propio desarrollado en infraestructura gratuita con talleres grabados en acceso abierto y emisión automática de certificados con QR avalados.',
+    id: 'prop-19',
+    numero: '#19',
+    area: 'bienestar',
+    areaLabel: '04. Interacción Social',
+    plazo: 'Inicio de cada semestre',
+    instancia: 'CEI · Dirección · Tribunales · Red UMSA',
+    titulo: 'Espacios seguros y prevención del acoso',
+    resumen:
+      'Habilitar un canal reservado de escucha, orientación y acompañamiento para estudiantes que enfrenten acoso, discriminación o trato humillante en la carrera.',
+    comoSeVaAHacer: [
+      'Atender consultas mediante una vía confidencial con integrantes capacitados del Centro para escuchar sin juzgar.',
+      'Si la persona decide denunciar, acompañarla ante Dirección, tribunales disciplinarios o la red universitaria contra la violencia, y difundir reglas de respeto en aulas, laboratorios y grupos digitales al inicio de cada semestre.',
+    ],
   },
   {
-    id: 'tec-3',
-    area: 'tecnologia',
-    areaLabel: 'Investigación y Tecnología',
-    plazo: 'Corto (0–4 meses)',
-    instancia: 'CEI · Telegram 24/7',
-    titulo: '«InforBot PUG» en Telegram + Campaña «Kit Digital Estudiantil»',
-    resumen: 'Asistente 24/7 para reglamentos, pensum y Kárdex, sumado a jornadas prácticas para activar GitHub Student Pack, Copilot, JetBrains, Figma, Notion y créditos cloud.',
-  },
-  {
-    id: 'tec-4',
-    area: 'tecnologia',
-    areaLabel: 'Investigación y Tecnología',
-    plazo: 'Continuo 2026–2028',
-    instancia: 'CEI · Grupos de Estudio',
-    titulo: 'Apoyo a Grupos de Estudio y Observatorio Era de la IA',
-    resumen: 'Aulas, auditorios y aval curricular para grupos de estudio activos, más talleres en IA, Ciberseguridad, Cloud, Datos y Robótica con enfoque responsable.',
+    id: 'prop-20',
+    numero: '#20',
+    area: 'bienestar',
+    areaLabel: '04. Interacción Social',
+    plazo: 'Inicio y cierre de semestre',
+    instancia: 'CEI · Auditorios · Comunidad',
+    titulo: 'Actividades culturales y de integración',
+    resumen:
+      'Organizar bienvenidas para nuevos estudiantes, tardes de películas, ferias y actividades de cierre de semestre.',
+    comoSeVaAHacer: [
+      'Planificar en fechas a inicios de gestión que no choquen con exámenes o entregas pesadas de laboratorios.',
+      'Pedir auditorios con anticipación, abrir espacio a compañeros que hacen música, arte digital o fotografía y eventos culturales.',
+    ],
   },
 
-  // 6. BIENESTAR ESTUDIANTIL Y SEGURIDAD
+  // 05. ÁREA DE DEPORTES (#21 a #22)
   {
-    id: 'bien-1',
-    area: 'bienestar',
-    areaLabel: 'Bienestar y Seguridad',
-    plazo: 'Corto a Mediano (1–10 meses)',
-    instancia: 'CEI · Decanato',
-    titulo: 'Zona Lounge y Coworking Estudiantil en el Monoblock',
-    resumen: 'Acondicionamiento progresivo con sillones, mesas de estudio, microondas para calentar alimentos, dispensadores de agua potable, iluminación y máquinas expendedoras.',
-  },
-  {
-    id: 'bien-2',
-    area: 'bienestar',
-    areaLabel: 'Bienestar y Seguridad',
-    plazo: 'Corto (1–6 meses)',
-    instancia: 'CEI · Decanato',
-    titulo: 'Censo de Casilleros, Nuevos Módulos y Cámaras Sin Burocracia',
-    resumen: 'Recuperación de casilleros abandonados, sorteo transparente de nuevos módulos e instalación de cámaras en pasillos con protocolo ágil de acceso ante robos o pérdidas.',
-  },
-  {
-    id: 'bien-3',
-    area: 'bienestar',
-    areaLabel: 'Bienestar y Seguridad',
-    plazo: 'Mediano (3–10 meses)',
-    instancia: 'CEI · Carrera de Psicología',
-    titulo: 'Salud Mental, Manejo del Estrés y Espacios Seguros',
-    resumen: 'Convenio con Psicología UMSA para talleres gratuitos de control de ansiedad ante exámenes y promoción activa de convivencia libre de acoso y discriminación.',
-  },
-
-  // 7. DEPORTES, CULTURA Y COMUNIDAD
-  {
-    id: 'dep-1',
+    id: 'prop-21',
+    numero: '#21',
     area: 'deportes',
-    areaLabel: 'Deportes y Cultura',
-    plazo: 'Semestral 2026–2028',
-    instancia: 'CEI · Grupos Autónomos',
-    titulo: 'Deporte para Desconectarse, Torneos Gaming y Cultura',
-    resumen: 'Campeonatos relámpago de Futsal, Básquet y Vóley; torneos E-Sports (Valorant, Dota 2, Smash); tardes de cine, bienvenida a nuevos y encuentros entre menciones.',
+    areaLabel: '05. Deportes',
+    plazo: 'Fines de semana / bloques libres',
+    instancia: 'CEI · Selecciones · IDH',
+    titulo: 'Deporte para desconectarse',
+    resumen:
+      'Organizar campeonatos relámpago de futsal, básquet, vóley y otras disciplinas que pida la mayoría, además de coordinar las selecciones de la carrera.',
+    comoSeVaAHacer: [
+      'Reservar canchas universitarias o cercanas en fines de semana o bloques libres con inscripciones accesibles para pagar arbitrajes y trofeos internos.',
+      'Usar esos torneos para armar selecciones abiertas hacia los Juegos Intercarreras e Interfacultativos y tramitar respaldo IDH donde la norma lo permite para representación oficial, rindiendo cuentas después.',
+    ],
+  },
+  {
+    id: 'prop-22',
+    numero: '#22',
+    area: 'deportes',
+    areaLabel: '05. Deportes',
+    plazo: 'Inicio de semestre · Noches',
+    instancia: 'CEI · Organizadores gamer',
+    titulo: 'Torneos gaming',
+    resumen:
+      'Realizar torneos competitivos de VALORANT, Dota 2, Super Smash Bros. y otros títulos votados por los estudiantes.',
+    comoSeVaAHacer: [
+      'Votar los juegos al inicio del semestre, armar llaves públicas en línea y jugar las rondas eliminatorias de noche para no cruzar materias.',
+      'Hacer las finales en auditorio o por transmisión, trabajando junto a los organizadores gamer de la carrera con reglas claras y cuentas abiertas.',
+    ],
+  },
+
+  // 06. OTROS: TECNOLOGÍA, INFRAESTRUCTURA Y FUTURO (#23 a #27)
+  {
+    id: 'prop-23',
+    numero: '#23',
+    area: 'tecnologia',
+    areaLabel: '06. Otros: Tech y Edificio',
+    plazo: 'Diagnóstico inmediato',
+    instancia: 'ITIC · DTIC · Dirección · HCF',
+    titulo: 'Wi-Fi que funcione donde estudias',
+    resumen:
+      'Hacer un diagnóstico técnico completo de cobertura y saturación de la red Wi-Fi del edificio para exigir arreglos y reubicación de equipos.',
+    situacionActual: 'Los puntos con peor conectividad están en Piso 3, Piso 5 y subsuelo.',
+    comoSeVaAHacer: [
+      'Medir la señal piso por piso junto a voluntarios, empezando por Piso 3 (incluidos laboratorios sin señal), Piso 5 y el subsuelo.',
+      'Separar en el informe qué Access Points maneja la carrera (ITIC) y cuáles dependen del DTIC central de la UMSA para llevar pruebas exactas ante Dirección y HCF y pedir mantenimiento o puntos cableados.',
+    ],
+  },
+  {
+    id: 'prop-24',
+    numero: '#24',
+    area: 'tecnologia',
+    areaLabel: '06. Otros: Tech y Edificio',
+    plazo: 'Progresivo',
+    instancia: 'CEI · Dirección · Autoridades',
+    titulo: 'Ambientes para estudiar, descansar y convivir',
+    resumen:
+      'Ampliar el horario nocturno de las salas de estudio y acondicionar ambientes estudiantiles cómodos con mesas, sillones, buena iluminación, agua potable, microondas y espacio para proyecciones.',
+    situacionActual:
+      'Hoy solo existen 2 ambientes de estudio para toda la carrera y uno suele cerrar temprano.',
+    comoSeVaAHacer: [
+      'Recuperar el ambiente del Centro tras tres años cerrado, reclamar arreglo de mesas, sillas y enchufes en aulas deterioradas, e ir sumando sillones, microondas y dispensadores de agua con fondos del Centro, actividades de recaudación y gestión ante autoridades.',
+    ],
+  },
+  {
+    id: 'prop-25',
+    numero: '#25',
+    area: 'tecnologia',
+    areaLabel: '06. Otros: Tech y Edificio',
+    plazo: 'Aviso de 15 días + control',
+    instancia: 'CEI · Dirección · Decanato',
+    titulo: 'Casilleros seguros y vigilancia en Piso 1',
+    resumen:
+      'Recuperar los casilleros abandonados o tomados por otras carreras, asignarlos por sorteo a estudiantes de Informática y asegurar cámaras funcionales con respuesta rápida ante robos.',
+    situacionActual:
+      'Hay unos 200 casilleros en Piso 1 sin control (hasta de otras carreras) y solo 1 cámara en el pasillo que no se sabe si sirve.',
+    comoSeVaAHacer: [
+      'Hacer un inventario físico de los cerca de 200 casilleros del Piso 1 y publicar un aviso de 15 días en pasillos y redes antes de retirar candados abandonados o de personas ajenas a la carrera.',
+      'Revisar con Dirección y Decanato si la única cámara del pasillo funciona para reactivarla, pedir más cámaras y acordar revisión rápida de grabaciones ante cualquier denuncia de robo.',
+    ],
+  },
+  {
+    id: 'prop-26',
+    numero: '#26',
+    area: 'tecnologia',
+    areaLabel: '06. Otros: Tech y Edificio',
+    plazo: 'Continuo',
+    instancia: 'Estudiantes · Grupos · Egresados',
+    titulo: 'Observatorio de nuevas tecnologías',
+    resumen:
+      'Seguir de cerca las áreas que están cambiando la profesión (IA, Ciberseguridad, Cloud, Ciencia de Datos, Automatización, Robótica y Desarrollo) para anticipar contenidos útiles.',
+    comoSeVaAHacer: [
+      'Juntar a estudiantes de últimos semestres, grupos de estudio y egresados que ya trabajan en el rubro.',
+      'Publicar resúmenes cortos sobre qué tecnologías piden los proyectos actuales y convertir eso en charlas o recomendaciones para materias electivas y talleres.',
+    ],
+  },
+  {
+    id: 'prop-27',
+    numero: '#27',
+    area: 'tecnologia',
+    areaLabel: '06. Otros: Tech y Edificio',
+    plazo: 'Continuo',
+    instancia: 'Docentes · Graduados · Grupos',
+    titulo: 'Prepararnos para la era de la IA',
+    resumen:
+      'Impulsar talleres prácticos y espacios de charla sobre programación asistida, herramientas generativas, investigación con IA, seguridad informática, ética e impacto en el empleo.',
+    comoSeVaAHacer: [
+      'Convocar a docentes, graduados y miembros de grupos de estudio para mostrar con ejercicios reales cómo usar herramientas de IA sin perder base técnica ni cometer fallas de seguridad.',
+      'Abrir charlas directas sobre qué habilidades siguen marcando diferencia para conseguir trabajo.',
+    ],
   },
 ];
 
 export const CRONOGRAMA = [
   {
-    area: 'Institucional y Transparencia',
-    hitos: 'Reglamento Interno, Punto Kárdex, Biblioteca 1-min, Sistema de Reclamos, Mapa de Problemas, 1ra Rendición Semestral y control DAF de Auxiliaturas.',
-    plazo: 'Corto (0–3 meses) y continuo',
-    verificacion: 'CEI + HCF + DAF / Asamblea y portal web',
+    area: '01. Institucional (#01–#07)',
+    hitos:
+      'Rendición de cuentas semestral (#01), Mapa de problemas del edificio (#02), Consultas antes de votar en HCC/HCF (#03), Seguimiento de reclamos (#04), Guías 1-min (#05), Guardias CEI (#06) y Pago puntual a auxiliares (#07).',
+    plazo: 'Desde el Día 1 y semanal/semestral',
+    verificacion: 'DAF + Área Desconcentrada + Kárdex + HCF/HCC',
   },
   {
-    area: 'Académica y Titulación',
-    hitos: 'Instructivos HCC (Preaviso 2h y Regla 72h), Veedurías en mesas, Banco de Tutores, Defensa de Menciones y Titulación vía Diplomado.',
-    plazo: 'Corto a Mediano (0–12 meses)',
-    verificacion: 'HCC + CAC + HCF / Resoluciones oficiales',
+    area: '02. Académico (#08–#13)',
+    hitos:
+      'Preaviso de 2h (#08), Notas en SSA antes de finales (#09), Evaluación docente (#10), Defensa de menciones (#11), Invierno/Verano planificados (#12) y Revisión de prerrequisitos (#13).',
+    plazo: 'Cada semestre y gestión',
+    verificacion: 'HCC + CAC + Comisión de Evaluación Docente',
   },
   {
-    area: 'Extensión e Interacción',
-    hitos: 'Banco de Oportunidades, Jornadas Dev/CV, Seguimiento de Egresados, Convenios TI, 1ra Hackathon Interdisciplinaria y Brigadas.',
-    plazo: 'Mediano (3–12 meses) y continuo',
-    verificacion: 'CEI + Empresas + Centros FCPN/UMSA',
+    area: '03. Extensión (#14–#17)',
+    hitos:
+      'Aval y certificados QR a grupos de estudio (#14), Registro y charlas de egresados (#15), Hackathons interdisciplinarias (#16) y Red de eventos con reciprocidad (#17).',
+    plazo: 'Continuo y semestral',
+    verificacion: 'HCC + CEI + Grupos (ICPC, SCE, ADC, AWS) + Centros UMSA',
   },
   {
-    area: 'Investigación y Tecnología',
-    hitos: 'Lanzamiento InforBot PUG y Learn-Hub (QR), Campaña Kit Digital, Auditoría Wi-Fi DTIC, Observatorio y Talleres Era de IA.',
-    plazo: 'Corto (0–4 meses) y continuo',
-    verificacion: 'CEI + DTIC + Dirección / Métricas de uso',
+    area: '04. Interacción Social (#18–#20)',
+    hitos:
+      'Guía de citas en Bienestar Social y talleres de estrés (#18), Canal confidencial de prevención del acoso (#19) y Bienvenidas/actividades culturales (#20).',
+    plazo: 'Inicio, parciales y cierre de semestre',
+    verificacion: 'Bienestar Social + Psicología + Dirección + Red UMSA',
   },
   {
-    area: 'Bienestar y Seguridad',
-    hitos: 'Censo y sorteo de casilleros, Zona Lounge (microondas, agua, sillones), cámaras con protocolo ágil y talleres con Psicología.',
-    plazo: 'Corto a Mediano (1–10 meses)',
-    verificacion: 'CEI + Decanato + Psicología / Actas',
+    area: '05. Deportes (#21–#22)',
+    hitos:
+      'Torneos relámpago de futsal/básquet/vóley y selecciones con respaldo IDH (#21), más torneos gaming nocturnos de VALORANT, Dota 2 y Smash (#22).',
+    plazo: 'Fines de semana, noches y cada semestre',
+    verificacion: 'CEI + Organizadores gamer + Rendición de cuentas',
   },
   {
-    area: 'Deportes, Cultura y Base',
-    hitos: 'Relámpagos Futsal/Básquet/Vóley, Torneos Gaming, tardes de cine, bienvenida semestral, boletines mensuales y encuestas.',
-    plazo: 'Semestral y continuo (2026–2028)',
-    verificacion: 'CEI + Grupos Autónomos / Convocatorias',
-  },
-];
-
-export const MAPA_PROBLEMAS_INICIAL = [
-  {
-    id: 'MP-01',
-    zona: 'Piso 3 y Laboratorios LASIN',
-    problema: 'Puntos ciegos de señal Wi-Fi institucional y equipos desactualizados.',
-    estado: 'Prioridad #1',
-    tono: 'red',
-  },
-  {
-    id: 'MP-02',
-    zona: 'Kárdex de Carrera',
-    problema: 'Filas innecesarias y falta de guías claras para trámites y convalidaciones.',
-    estado: 'En diseño (Guías 1-min)',
-    tono: 'yellow',
-  },
-  {
-    id: 'MP-03',
-    zona: 'Pasillos Monoblock Central',
-    problema: 'Casilleros abandonados/usurpados y falta de protocolo ágil para cámaras.',
-    estado: 'Censo inmediato Día 1',
-    tono: 'blue',
+    area: '06. Otros: Tech y Edificio (#23–#27)',
+    hitos:
+      'Diagnóstico Wi-Fi en Piso 3, 5 y subsuelo (#23), Salas nocturnas y mobiliario (#24), Inventario de ~200 casilleros Piso 1 y cámaras (#25), Observatorio Tech (#26) y Talleres Era de la IA (#27).',
+    plazo: 'Inmediato (15 días casilleros) y continuo',
+    verificacion: 'ITIC + DTIC + Dirección + Decanato + HCF',
   },
 ];
 
@@ -433,7 +556,7 @@ export const PILARES_PUG = [
     lema: 'Punto de partida',
     color: 'blue',
     descripcion:
-      'Creemos en la participación estudiantil como punto de partida. Ninguna decisión en HCF, HCC o CAC debe tomarse a espaldas de las bases: asambleas abiertas, encuestas previas y buzón trazable.',
+      'Creemos en la participación estudiantil como punto de partida. Ninguna decisión en HCC o HCF debe tomarse a espaldas de las bases: consultas previas por semestre y mención (#03), asambleas y seguimiento real de reclamos (#04).',
   },
   {
     letra: 'U',
@@ -441,7 +564,7 @@ export const PILARES_PUG = [
     lema: 'Nuestra fortaleza',
     color: 'red',
     descripcion:
-      'Después de 3 años de acefalía, Informática necesita reconstruir comunidad entre todas las menciones, semestres, grupos de estudio y egresados. La unión es nuestra mayor fortaleza.',
+      'Después de 3 años sin Centro de Estudiantes, Informática necesita reconstruir comunidad entre menciones (#11), grupos de estudio (#14), egresados (#15), deportes (#21–#22) y espacios seguros para todos (#19).',
   },
   {
     letra: 'G',
@@ -449,82 +572,165 @@ export const PILARES_PUG = [
     lema: 'Ideas en acciones',
     color: 'yellow',
     descripcion:
-      'La gestión es el camino para transformar las ideas en resultados verificables: instructivos concretos en consejo, auditoría de Wi-Fi, plataformas a costo $0 y rendición de cuentas semestral.',
+      'Un Centro no firma resoluciones por su cuenta: da la cara, presenta propuestas concretas, las defiende en los Consejos y sigue cada trámite hasta que salga: cuentas claras (#01), reglas en SSA (#09), Wi-Fi (#23) y casilleros (#25).',
   },
 ];
 
 export const QUICK_BOT_QUESTIONS = [
   { id: 'habilitacion', label: '¿Por qué somos el único frente habilitado?' },
-  { id: 'diplomado', label: '¿Cómo funciona la Titulación vía Diplomado?' },
-  { id: 'wifi', label: '¿Qué proponen para Wi-Fi y LASIN?' },
-  { id: 'aula', label: '¿Qué son la Regla 72h y el Preaviso 2h?' },
-  { id: 'transparencia', label: '¿Cómo garantizan transparencia y cuentas claras?' },
+  { id: 'institucional', label: '¿Qué proponen en cuentas, Kárdex y reclamos?' },
+  { id: 'academico', label: '¿Qué son el Preaviso 2h y Primero tus notas?' },
+  { id: 'edificio', label: '¿Qué harán con el Wi-Fi, salas y casilleros?' },
+  { id: 'extension', label: '¿Cómo apoyarán a grupos de estudio e IA?' },
 ];
 
-export function responderInforBot(texto) {
-  const q = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const STOPWORDS_BOT = new Set([
+  'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'al', 'a', 'en', 'con',
+  'por', 'para', 'sobre', 'que', 'qué', 'como', 'cómo', 'cual', 'cuál', 'cuales', 'cuáles',
+  'cuando', 'cuándo', 'donde', 'dónde', 'quien', 'quién', 'y', 'o', 'u', 'se', 'su', 'sus',
+  'es', 'son', 'hay', 'van', 'hacer', 'hacen', 'hara', 'harán', 'tiene', 'tienen', 'me', 'mi',
+  'nos', 'te', 'tu', 'tus', 'si', 'no', 'lo', 'le', 'les', 'mas', 'más', 'ya', 'esta', 'este',
+  'esto', 'ese', 'esa', 'eso', 'muy', 'algo', 'todo', 'toda', 'todos', 'todas', 'pug',
+  'estas', 'estoy', 'eres', 'puedes', 'sabes', 'dime', 'cuentame', 'quiero', 'necesito',
+  'tengo', 'ayuda', 'hoy', 'ayer', 'manana', 'porque', 'pero', 'bien', 'mal', 'favor', 'porfa',
+  'ser', 'estar', 'ver', 'dar', 'ir', 'aqui', 'ahi', 'alla', 'nada', 'cosas', 'cosa',
+]);
 
+const RESPUESTA_FUERA_DE_TEMA =
+  'Solo puedo responder preguntas sobre el Frente PUG y el Plan Estudiantil 2026–2028.\n\nPuedes preguntarme cosas como:\n• «¿Qué proponen para el Wi-Fi, salas y casilleros?»\n• «¿Qué son el Preaviso 2h y Primero tus notas?»\n• «¿Cómo apoyarán a los grupos de estudio e IA?»\n• «¿Qué harán con Kárdex, auxiliares y rendición de cuentas?»\n• «¿Cuándo son las elecciones?» o escribir un número del #01 al #27.';
+
+function normalizarTexto(texto) {
+  return String(texto || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/wi-?fi/g, 'wifi');
+}
+
+function coincidePalabra(textoNorm, palabra) {
+  if (palabra.length <= 4) {
+    return new RegExp(`\\b${palabra}\\b`).test(textoNorm);
+  }
+  return new RegExp(`\\b${palabra}`).test(textoNorm);
+}
+
+export function responderInforBot(texto) {
+  const q = normalizarTexto(texto).trim();
+  if (!q) return RESPUESTA_FUERA_DE_TEMA;
+
+  // 1. Búsqueda directa por número de propuesta (#01 a #27 o "propuesta 9")
+  const matchNum = q.match(/(?:#|propuesta\s*#?)\s*0?(\d{1,2})\b/) || q.match(/^0?(\d{1,2})$/);
+  if (matchNum) {
+    const num = Number.parseInt(matchNum[1], 10);
+    if (num >= 1 && num <= PROPUESTAS.length) {
+      const p = PROPUESTAS[num - 1];
+      return `${p.numero} ${p.titulo} (${p.areaLabel}): ${p.resumen}\n\nCómo se va a hacer: ${p.comoSeVaAHacer.join(' ')}`;
+    }
+  }
+
+  // 2. Saludos y agradecimientos
+  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(q)) {
+    return (
+      '¡Hola! Soy InforBot PUG. Puedes preguntarme sobre nuestras 27 propuestas (ej. "#09", "Wi-Fi", "Kárdex", "casilleros", "evaluación docente", "gaming", "IA") o sobre las elecciones del 15 y 17 de diciembre.'
+    );
+  }
+
+  if (/\b(gracias|muchas gracias|genial|perfecto|dale)\b/.test(q) && q.length < 35) {
+    return '¡Con gusto! Si tienes otra duda sobre el plan 2026–2028 o quieres dejar una sugerencia, también tienes disponible el Buzón de Sugerencias.';
+  }
+
+  // 3. Preguntas sobre elecciones / habilitación / único frente
   if (
     q.includes('fraude') ||
     q.includes('unico') ||
     q.includes('habilitad') ||
     q.includes('eleccion') ||
-    q.includes('voto') ||
-    q.includes('nulo')
+    /\bvot(o|ar|acion)\b/.test(q) ||
+    /\bnulo\b/.test(q) ||
+    ((q.includes('cuando') || q.includes('fecha')) &&
+      (q.includes('eleccion') || q.includes('vot') || q.includes('plan') || q.includes('presentacion'))) ||
+    q.includes('diciembre')
   ) {
     return (
-      'Frente a las dudas que circulan: PUG cumplió en plazo y forma con el 100% de los requisitos de la Convocatoria Oficial (incluido el Art. 11 inc. c y d) ante el Comité Electoral, que es la instancia autónoma encargada de revisar y habilitar frentes. Nosotros no designamos ni inhabilitamos a nadie. Nuestro compromiso ante este escenario es doble: rendición de cuentas semestral obligatoria, registro público de votaciones en HCF/HCC y escucha real en asambleas abiertas.'
+      'Sobre el proceso electoral: PUG cumplió en plazo y forma con la Convocatoria 2026 (Art. 11 inc. c) ante el Comité Electoral autónomo. Presentación del plan: martes 15 de diciembre (18:00) y votación: jueves 17 de diciembre. Nuestro compromiso es dar la cara con rendición de cuentas semestral (#01), consultas previas (#03) y seguimiento real de reclamos (#04).'
     );
   }
 
-  if (q.includes('diplomado') || q.includes('titul') || q.includes('egres') || q.includes('tutor')) {
+  // 4. Quiénes somos / candidatos / plancha
+  if (
+    /\bquien(es)?\b/.test(q) ||
+    q.includes('deymar') ||
+    q.includes('ejecutivo') ||
+    q.includes('plancha') ||
+    q.includes('candidat') ||
+    /\bfrente\b/.test(q)
+  ) {
     return (
-      'En el Área Académica impulsamos dos soluciones directas: 1) Aprobación en el HCF de la Titulación vía Diplomado de Especialización tecnológica, amparada en los Arts. 82 al 95 del Reglamento de Posgrado del CEUB. 2) Banco Abierto de Proyectos de Grado y Tutores asignados por resolución de carrera para eliminar meses de demora.'
+      'PUG (Participación, Unión y Gestión) es el frente estudiantil para el CEI y Co-Gobierno de Informática (FCPN - UMSA) 2026–2028, encabezado por Univ. Deymar Brian Patty Montoya como candidato a Primer Secretario Ejecutivo, con 27 propuestas concretas en 6 áreas.'
     );
   }
 
-  if (q.includes('wifi') || q.includes('wi-fi') || q.includes('internet') || q.includes('lasin') || q.includes('lab')) {
+  // 5. Redes sociales y contacto
+  if (
+    /\bred(es)?\b/.test(q) ||
+    q.includes('whatsapp') ||
+    q.includes('tiktok') ||
+    q.includes('facebook') ||
+    q.includes('contacto') ||
+    q.includes('enlace') ||
+    q.includes('link')
+  ) {
     return (
-      'Según la autoevaluación (N=535), el 67.3% califica bajo el equipamiento LASIN y el 64.3% el Wi-Fi. Gestionaremos en HCF y DTIC una auditoría técnica de ancho de banda, mapeo de puntos ciegos (especialmente Piso 3 y laboratorios) y mantenimiento/reubicación de Access Points, además de activar licencias gratuitas con la campaña Kit Digital Estudiantil.'
+      'Puedes unirte a nuestros canales oficiales directamente desde la página: Grupo de WhatsApp, TikTok (@pug_informatica) y nuestra página oficial de Facebook.'
     );
   }
 
-  if (q.includes('72') || q.includes('preaviso') || q.includes('clase') || q.includes('nota') || q.includes('mesa')) {
+  // 6. Resumen general si pregunta por "propuestas" o "areas" sin tema específico
+  if (
+    (q.includes('propuesta') || q.includes('plan') || q.includes('areas')) &&
+    q.split(/\s+/).length <= 5
+  ) {
     return (
-      'Impulsaremos en el HCC dos instructivos obligatorios: 1) Preaviso de 2 horas para cualquier suspensión de clases con alerta automática en Telegram (pensando en quienes viajan desde El Alto o Viacha). 2) Regla de las 72 horas: prohibición de tomar examen final o segunda instancia si no se publicaron antes todas las notas de parciales y laboratorios.'
+      'Tenemos 27 propuestas en 6 áreas: 01. Institucional (#01–#07: cuentas, reclamos, Kárdex, auxiliares), 02. Académico (#08–#13: avisos 2h, notas en SSA, evaluación, menciones), 03. Extensión (#14–#17: grupos de estudio, egresados, hackathons), 04. Interacción Social (#18–#20: psicología, prevención del acoso, cultura), 05. Deportes (#21–#22: torneos y gaming) y 06. Tech y Edificio (#23–#27: Wi-Fi, salas, casilleros Piso 1 e IA). Escribe cualquier tema o número (#01–#27) para ver el detalle.'
     );
   }
 
-  if (q.includes('transparen') || q.includes('cuenta') || q.includes('dinero') || q.includes('plata') || q.includes('auxiliar')) {
-    return (
-      'Nuestro lema financiero es claro: «Cada boliviano debe poder explicarse». Tendremos rendición de cuentas semestral en asamblea abierta con publicación digital de ingresos, egresos y votaciones en HCF/HCC, un Sistema de Seguimiento de Reclamos trazable y fiscalización semanal ante DAF para el pago puntual de auxiliares.'
-    );
+  // 7. Búsqueda inteligente sobre las 27 propuestas reales
+  const palabras = q
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !STOPWORDS_BOT.has(w));
+
+  if (palabras.length > 0) {
+    const coincidencias = PROPUESTAS.map((p) => {
+      const tituloNorm = normalizarTexto(p.titulo);
+      const areaNorm = normalizarTexto(p.areaLabel);
+      const cuerpoNorm = normalizarTexto(
+        `${p.resumen} ${p.situacionActual || ''} ${p.comoSeVaAHacer.join(' ')} ${p.instancia}`
+      );
+
+      let score = 0;
+      for (const palabra of palabras) {
+        if (coincidePalabra(tituloNorm, palabra)) score += 5;
+        if (coincidePalabra(areaNorm, palabra)) score += 2;
+        if (coincidePalabra(cuerpoNorm, palabra)) score += 2;
+      }
+
+      return { prop: p, score };
+    })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (coincidencias.length > 0) {
+      const top = coincidencias.slice(0, 2).map((item) => item.prop);
+      return top
+        .map(
+          (p) =>
+            `${p.numero} ${p.titulo} (${p.areaLabel}): ${p.resumen}\nCómo: ${p.comoSeVaAHacer[0]}`
+        )
+        .join('\n\n');
+    }
   }
 
-  if (q.includes('kardex') || q.includes('tramite') || q.includes('burocr')) {
-    return (
-      'El 55.3% de estudiantes reportó deficiencias en Kárdex. Crearemos la Biblioteca Digital «Tu Trámite Explicado en 1 Minuto» (videos cortos, costos y enlaces oficiales) y un Punto de Asistencia Presencial en el CEI para orientarte antes de hacer fila.'
-    );
-  }
-
-  if (q.includes('lounge') || q.includes('casillero') || q.includes('camara') || q.includes('psicolog') || q.includes('microondas')) {
-    return (
-      'En Bienestar y Seguridad trabajaremos por: Zona Lounge y Coworking en el Monoblock (sillones, mesas, microondas y agua potable), censo inmediato para recuperar casilleros abandonados y sortear nuevos módulos, cámaras en pasillos con protocolo ágil ante robos y talleres gratuitos de salud mental en convenio con Psicología UMSA.'
-    );
-  }
-
-  if (q.includes('quien') || q.includes('deymar') || q.includes('ejecutivo') || q.includes('plancha')) {
-    return (
-      'PUG (Participación, Unión y Gestión) es un frente estudiantil de la Carrera de Informática (FCPN - UMSA) encabezado por Univ. Deymar Brian Patty Montoya como candidato a Primer Secretario Ejecutivo para la Gestión 2026–2028, junto a compañeros de distintos semestres y menciones.'
-    );
-  }
-  if (q.includes('red') || q.includes('whatsapp') || q.includes('tiktok') || q.includes('facebook') || q.includes('contacto') || q.includes('grupo')) {
-    return (
-      'Puedes unirte a nuestros canales oficiales directamente desde los botones de la página o el pie de página: Grupo de WhatsApp, TikTok (@pug_informatica) y nuestra página oficial de Facebook.'
-    );
-  }
-
-  return (
-    '¡Hola! Soy InforBot PUG (modo informativo oficial). Puedo responderte con datos reales del Plan Estudiantil 2026–2028 sobre: habilitación y transparencia, Titulación vía Diplomado, Wi-Fi y LASIN, Regla 72h / Preaviso 2h, Kárdex, Auxiliaturas o Zona Lounge. También puedes usar los botones rápidos de abajo o dejar tu consulta en el Buzón de Sugerencias.'
-  );
+  return RESPUESTA_FUERA_DE_TEMA;
 }
